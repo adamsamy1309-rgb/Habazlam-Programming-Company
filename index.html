@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Habazlam Programming Company | أفكار تصنع واقعًا</title>
+<meta name="description" content="Habazlam Programming Company — شركة حبظلم للبرمجة. أفكار تصنع واقعًا. ذكاء اصطناعي، مواقع، تحليل بيانات، وتطبيقات. Your Ideas, Our Code, A Better Future.">
+<meta name="theme-color" content="#04070f">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<meta property="og:title" content="HABAZLAM — أفكار تصنع واقعًا">
+<meta property="og:description" content="شركة حبظلم للبرمجة — خدمات برمجية حديثة تحوّل أفكارك إلى حلول رقمية قوية.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Sora:wght@300;500;700;800&family=JetBrains+Mono:wght@400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#04070f; --bg2:#071120; --panel:rgba(10,22,40,.62);
+  --cyan:#22d3ee; --cyan2:#67e8f9; --blue:#2b6bff; --ink:#eaf6ff;
+  --muted:#8ea7c2; --line:rgba(34,211,238,.18); --wa:#25d366;
+  --shadow:0 24px 70px -30px rgba(34,211,238,.55);
+}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg); color:var(--ink); overflow-x:hidden;
+  font-family:'Cairo',system-ui,-apple-system,'Segoe UI',sans-serif;
+  line-height:1.75; -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:""; position:fixed; inset:0; z-index:-2; pointer-events:none;
+  background:
+    radial-gradient(60% 45% at 80% -5%, rgba(43,107,255,.28), transparent 60%),
+    radial-gradient(55% 40% at 8% 8%, rgba(34,211,238,.18), transparent 60%),
+    linear-gradient(180deg,#04070f 0%, #050b16 40%, #04070f 100%);
+}
+body::after{
+  content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.5;
+  background-image:linear-gradient(rgba(34,211,238,.07) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(34,211,238,.07) 1px,transparent 1px);
+  background-size:64px 64px;
+  mask-image:radial-gradient(80% 60% at 50% 0%, #000 20%, transparent 75%);
+  -webkit-mask-image:radial-gradient(80% 60% at 50% 0%, #000 20%, transparent 75%);
+}
+::selection{background:rgba(34,211,238,.35);color:#fff}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1160px,92vw);margin-inline:auto}
+.ltr{direction:ltr;unicode-bidi:isolate}
+
+/* ---------- preloader ---------- */
+#pre{position:fixed;inset:0;z-index:99;background:#04070f;display:grid;place-items:center;transition:opacity .6s ease,visibility .6s}
+#pre.done{opacity:0;visibility:hidden}
+#pre .pmark{width:76px;height:88px;filter:drop-shadow(0 0 22px rgba(34,211,238,.7));animation:pf 1.4s ease-in-out infinite}
+#pre p{margin-top:16px;font-family:'Sora',sans-serif;letter-spacing:.5em;font-size:11px;color:#7fd7ea;text-transform:uppercase}
+@keyframes pf{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;top:0;inset-inline:0;z-index:50;transition:background .35s,backdrop-filter .35s,border-color .35s;border-bottom:1px solid transparent}
+.nav.solid{background:rgba(4,7,15,.82);backdrop-filter:blur(14px);border-bottom-color:var(--line)}
+.nav .bar{display:flex;align-items:center;gap:14px;height:70px;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px}
+.brand svg{width:34px;height:38px;filter:drop-shadow(0 0 10px rgba(34,211,238,.5))}
+.brand b{font-family:'Sora',sans-serif;font-size:17px;letter-spacing:.18em;font-weight:800}
+.brand b span{color:var(--cyan)}
+.links{display:none;gap:26px;align-items:center}
+.links a{font-size:14px;color:#b7cbe0;position:relative;padding:6px 0}
+.links a::after{content:"";position:absolute;bottom:0;inset-inline-start:0;height:2px;width:0;background:linear-gradient(90deg,var(--cyan),var(--blue));transition:width .3s}
+.links a:hover{color:#fff}.links a:hover::after{width:100%}
+.nav .btn-sm{font-size:13px;padding:9px 16px}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;white-space:nowrap;padding:14px 26px;border-radius:14px;font-weight:700;font-size:15px;position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s,background .25s;border:1px solid transparent;cursor:pointer}
+.btn svg{width:18px;height:18px;flex:none}
+.btn::after{content:"";position:absolute;top:0;bottom:0;width:60%;left:-80%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-18deg);transition:left .6s}
+.btn:hover::after{left:130%}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:linear-gradient(135deg,#25d366,#12a150);color:#03210f;box-shadow:0 14px 40px -14px rgba(37,211,102,.75)}
+.btn-primary:hover{box-shadow:0 18px 48px -12px rgba(37,211,102,.85)}
+.btn-ghost{background:rgba(34,211,238,.07);border-color:rgba(34,211,238,.4);color:#d9f6ff}
+.btn-ghost:hover{background:rgba(34,211,238,.16)}
+.btn-blue{background:linear-gradient(135deg,var(--cyan),var(--blue));color:#02121f;box-shadow:0 14px 40px -16px rgba(34,211,238,.8)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding:104px 0 40px;overflow:hidden}
+#stars{position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:.85}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);z-index:0;pointer-events:none;animation:float 12s ease-in-out infinite}
+.orb.a{width:300px;height:300px;background:rgba(43,107,255,.35);top:-60px;inset-inline-end:-70px}
+.orb.b{width:260px;height:260px;background:rgba(34,211,238,.22);bottom:-90px;inset-inline-start:-60px;animation-delay:-5s}
+@keyframes float{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-28px,0)}}
+.hero-inner{position:relative;z-index:2;display:grid;gap:34px;align-items:center}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:rgba(34,211,238,.06);font-size:12.5px;color:#a9e7f5;letter-spacing:.02em}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 0 rgba(34,211,238,.7);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(34,211,238,.6)}70%{box-shadow:0 0 0 12px rgba(34,211,238,0)}100%{box-shadow:0 0 0 0 rgba(34,211,238,0)}}
+h1{font-family:'Sora',sans-serif;font-weight:800;line-height:.92;letter-spacing:-.02em;font-size:clamp(46px,13vw,104px);margin:16px 0 4px;direction:ltr;text-align:right}
+html[dir=rtl] h1{text-align:right}
+h1 .ltr-h{display:inline-block;background:linear-gradient(100deg,#ffffff 10%,#7fe6ff 40%,#2b6bff 70%,#ffffff 95%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s linear infinite;filter:drop-shadow(0 10px 40px rgba(34,211,238,.35))}
+@keyframes shine{0%{background-position:0% 50%}100%{background-position:220% 50%}}
+.hero .en-sub{font-family:'Sora',sans-serif;letter-spacing:.32em;text-transform:uppercase;font-size:clamp(9px,2.6vw,13px);color:#8fd6e6;direction:ltr;text-align:right}
+.hero h2{font-size:clamp(22px,6.2vw,36px);font-weight:900;margin:10px 0 6px;background:linear-gradient(90deg,#eaf6ff,#7fe6ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{color:#a9bfd4;font-size:clamp(14.5px,3.8vw,17px);max-width:56ch;margin-top:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;direction:ltr;justify-content:flex-end}
+.chip{font-family:'Sora',sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:6px 12px;border-radius:999px;border:1px solid rgba(34,211,238,.25);color:#9fe9f7;background:rgba(34,211,238,.05);direction:ltr}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.cta-row .btn{flex:1 1 auto;min-width:0}
+
+/* hero art */
+.hero-art{position:relative;display:grid;place-items:center;min-height:300px}
+.emblem{width:min(280px,62vw);filter:drop-shadow(0 24px 60px rgba(34,211,238,.45));animation:bob 6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-14px) rotate(-1.2deg)}}
+.ring{position:absolute;width:min(330px,76vw);aspect-ratio:1;border-radius:50%;border:1px dashed rgba(34,211,238,.35);animation:spin 26s linear infinite}
+.ring.two{width:min(240px,56vw);border-style:solid;border-color:rgba(43,107,255,.28);animation-direction:reverse;animation-duration:18s}
+@keyframes spin{to{transform:rotate(360deg)}}
+.code{width:min(360px,84vw);margin-top:22px;border-radius:14px;border:1px solid var(--line);background:rgba(6,16,30,.85);box-shadow:var(--shadow);overflow:hidden;direction:ltr}
+.code .top{display:flex;align-items:center;gap:6px;padding:9px 12px;border-bottom:1px solid rgba(34,211,238,.12);background:rgba(34,211,238,.05)}
+.code .top i{width:9px;height:9px;border-radius:50%;display:block}
+.code .top i:nth-child(1){background:#ff5f57}.code .top i:nth-child(2){background:#febc2e}.code .top i:nth-child(3){background:#28c840}
+.code .top span{margin-inline-start:auto;font-family:'JetBrains Mono',monospace;font-size:10.5px;color:#5f7f9c}
+.code pre{padding:14px 16px 18px;font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.9;color:#9fe9f7;white-space:pre-wrap;word-break:break-word;min-height:132px}
+.code .kw{color:#c792ea}.code .fn{color:#82aaff}.code .str{color:#7ee787}.code .cm{color:#5f7f9c}
+.cursor{display:inline-block;width:7px;height:14px;background:var(--cyan);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* ---------- marquee ---------- */
+.marquee{position:relative;border-block:1px solid var(--line);background:rgba(34,211,238,.045);overflow:hidden;padding:12px 0;margin-top:26px}
+.marquee .track{display:flex;gap:34px;width:max-content;animation:slide 26s linear infinite;direction:ltr}
+.marquee span{font-family:'Sora',sans-serif;font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:#8fd6e6;white-space:nowrap;display:flex;align-items:center;gap:34px}
+.marquee span::after{content:"◆";color:var(--cyan);font-size:9px}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* ---------- sections ---------- */
+section{position:relative;z-index:2}
+.sec{padding:64px 0}
+.kicker{font-family:'Sora',sans-serif;font-size:11.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--cyan);display:flex;align-items:center;gap:10px;justify-content:center}
+.kicker::before,.kicker::after{content:"";height:1px;width:34px;background:linear-gradient(90deg,transparent,var(--cyan))}
+.kicker::after{background:linear-gradient(90deg,var(--cyan),transparent)}
+.sec h3{text-align:center;font-size:clamp(26px,7vw,42px);font-weight:900;margin:10px 0 6px;line-height:1.25}
+.sec h3 em{font-style:normal;background:linear-gradient(90deg,var(--cyan),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sec .en-line{text-align:center;font-family:'Sora',sans-serif;letter-spacing:.2em;text-transform:uppercase;font-size:11px;color:#6f8aa6;direction:ltr}
+.sec .desc{text-align:center;color:#9db4ca;max-width:62ch;margin:12px auto 0;font-size:15px}
+
+/* services */
+.grid-svc{display:grid;gap:16px;margin-top:34px;grid-template-columns:1fr}
+.card{position:relative;padding:24px 20px 22px;border-radius:18px;border:1px solid rgba(34,211,238,.16);background:linear-gradient(160deg,rgba(12,26,46,.85),rgba(6,14,26,.75));overflow:hidden;transition:transform .35s,border-color .35s,box-shadow .35s;will-change:transform}
+.card::before{content:"";position:absolute;inset:-1px;border-radius:18px;padding:1px;background:linear-gradient(140deg,rgba(34,211,238,.7),transparent 40%,transparent 60%,rgba(43,107,255,.6));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .35s}
+.card:hover::before{opacity:1}
+.card:hover{transform:translateY(-6px);box-shadow:0 26px 60px -30px rgba(34,211,238,.55)}
+.card .ico{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.28);color:var(--cyan2);margin-bottom:16px;transition:transform .35s,background .35s}
+.card:hover .ico{transform:rotate(-6deg) scale(1.06);background:rgba(34,211,238,.18)}
+.card .ico svg{width:26px;height:26px}
+.card h4{font-size:19px;font-weight:800;margin-bottom:2px}
+.card .en{font-family:'Sora',sans-serif;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#6f9bb5;direction:ltr;text-align:right;margin-bottom:10px}
+.card p{color:#a3b9cf;font-size:14.2px}
+.card .num{position:absolute;top:14px;inset-inline-end:18px;font-family:'Sora',sans-serif;font-size:38px;font-weight:800;color:rgba(34,211,238,.09);line-height:1}
+
+/* why */
+.grid-why{display:grid;gap:12px;margin-top:32px;grid-template-columns:1fr 1fr}
+.why{display:flex;flex-direction:column;gap:6px;align-items:center;text-align:center;padding:20px 12px;border-radius:16px;border:1px solid rgba(34,211,238,.12);background:rgba(8,20,36,.55);transition:transform .3s,border-color .3s,background .3s}
+.why:hover{transform:translateY(-4px);border-color:rgba(34,211,238,.45);background:rgba(34,211,238,.07)}
+.why svg{width:26px;height:26px;color:var(--cyan2)}
+.why b{font-size:14.5px}
+.why span{font-family:'Sora',sans-serif;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:#6f8aa6;direction:ltr}
+
+/* steps */
+.steps{display:grid;gap:14px;margin-top:34px}
+.step{display:flex;gap:16px;align-items:flex-start;padding:18px;border-radius:16px;border:1px solid rgba(34,211,238,.12);background:rgba(8,20,36,.5)}
+.step .n{font-family:'Sora',sans-serif;font-weight:800;font-size:15px;color:#02121f;background:linear-gradient(135deg,var(--cyan),var(--blue));min-width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:none}
+.step h5{font-size:16px;font-weight:800;margin-bottom:2px}
+.step p{color:#9db4ca;font-size:13.6px}
+
+/* band */
+.band{margin:60px auto;border-radius:22px;padding:34px 22px;text-align:center;border:1px solid rgba(34,211,238,.22);background:linear-gradient(150deg,rgba(20,52,96,.55),rgba(6,14,26,.75));position:relative;overflow:hidden}
+.band::after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(34,211,238,.25),transparent 70%);top:-180px;inset-inline-start:-120px;animation:float 10s ease-in-out infinite}
+.band h3{font-size:clamp(23px,6.4vw,34px);font-weight:900;line-height:1.35;position:relative;z-index:1}
+.band p{color:#a9c3d8;margin-top:8px;position:relative;z-index:1}
+.band .cta-row{justify-content:center;position:relative;z-index:1}
+.wa-note{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-size:12.5px;color:#8ce6ad;background:rgba(37,211,102,.1);border:1px solid rgba(37,211,102,.3);padding:6px 13px;border-radius:999px;position:relative;z-index:1}
+
+/* poster */
+.poster-wrap{margin-top:26px;display:grid;gap:18px;align-items:center}
+.poster{border-radius:18px;overflow:hidden;border:1px solid rgba(34,211,238,.25);box-shadow:var(--shadow);transform:perspective(900px) rotateY(-4deg);transition:transform .6s}
+.poster:hover{transform:perspective(900px) rotateY(0) scale(1.015)}
+.poster img{width:100%;height:auto}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:36px 0 96px;text-align:center;position:relative;z-index:2;background:rgba(4,7,15,.6)}
+footer .script{font-family:'Great Vibes',cursive;font-size:clamp(34px,9vw,52px);color:#eaf6ff;text-shadow:0 0 30px rgba(34,211,238,.5);line-height:1.1}
+footer .fw{font-family:'Sora',sans-serif;font-size:10px;letter-spacing:.4em;text-transform:uppercase;color:#6f8aa6;margin-top:6px;direction:ltr}
+footer .ar{color:#9db4ca;font-size:14px;margin-top:12px}
+footer .sig{color:#5d7893;font-size:12px;margin-top:18px;font-family:'Sora',sans-serif;letter-spacing:.1em}
+
+/* mobile sticky cta */
+.mcta{position:fixed;inset-inline:0;bottom:0;z-index:60;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(4,7,15,0),rgba(4,7,15,.92) 30%);display:flex;transform:translateY(110%);transition:transform .45s}
+.mcta.show{transform:translateY(0)}
+.mcta .btn{width:100%;padding:13px 18px;font-size:14.5px}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}
+
+/* scroll progress */
+#prog{position:fixed;top:0;inset-inline-start:0;height:2px;width:0;z-index:70;background:linear-gradient(90deg,var(--cyan),var(--blue));box-shadow:0 0 12px rgba(34,211,238,.8)}
+
+@media (min-width:760px){
+  .links{display:flex}
+  .hero{padding:130px 0 50px}
+  .hero-inner{grid-template-columns:1.15fr .85fr;gap:30px}
+  .hero .cta-row .btn{flex:0 0 auto}
+  .grid-svc{grid-template-columns:1fr 1fr}
+  .grid-why{grid-template-columns:repeat(3,1fr)}
+  .steps{grid-template-columns:repeat(3,1fr)}
+  .poster-wrap{grid-template-columns:1.05fr .95fr;gap:34px}
+  .band{padding:52px 40px}
+  .mcta{display:none}
+  footer{padding-bottom:40px}
+  h1{font-size:clamp(64px,8vw,104px)}
+}
+@media (min-width:1060px){
+  .grid-svc{grid-template-columns:repeat(4,1fr)}
+  .sec{padding:84px 0}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<div id="pre"><svg class="pmark" viewBox="0 0 120 140" aria-hidden="true"><defs><linearGradient id="pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#67e8f9"/><stop offset="1" stop-color="#2b6bff"/></linearGradient></defs><path fill="url(#pg)" d="M18 128V30l30-10v42l24-8V20l30-10v108l-30 10V86l-24 8v34z"/></svg><p>HABAZLAM</p></div>
+<header class="nav" id="nav">
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="HABAZLAM">
+      <svg viewBox="0 0 120 140" aria-hidden="true"><defs><linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#67e8f9"/><stop offset="1" stop-color="#2b6bff"/></linearGradient></defs><path fill="url(#bg1)" d="M18 128V30l30-10v42l24-8V20l30-10v108l-30 10V86l-24 8v34z"/></svg>
+      <b>HABA<span>ZLAM</span></b>
+    </a>
+    <nav class="links">
+      <a href="#services">خدماتنا</a>
+      <a href="#why">ليه حبظلم</a>
+      <a href="#how">إزاي بنشتغل</a>
+      <a href="#poster">الملصق</a>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="https://whatsapp.com/channel/0029VbDaKXN4SpkLCfEAnO2E" target="_blank" rel="noopener">تابع القناة</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <div class="orb a"></div><div class="orb b"></div>
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <div class="badge"><span class="dot"></span> أفكار تصنع واقعًا · Ideas Today, Build Tomorrow</div>
+      <h1><span class="ltr-h">HABAZLAM</span></h1>
+      <div class="en-sub">Programming Company</div>
+      <h2>شركة حبظلم للبرمجة — لمستقبل أفضل</h2>
+      <p class="lead">شركة حبظلم للبرمجة تقدم خدمات برمجية حديثة ومهنية لمساعدتك في تحويل أفكارك إلى حلول رقمية عملية وقوية.</p>
+      <p class="lead ltr" style="opacity:.75;font-size:13.5px;margin-top:6px">We turn ideas into real, practical and powerful digital solutions.</p>
+      <div class="chips"><span class="chip">Your Ideas</span><span class="chip">Our Code</span><span class="chip">A Better Future</span></div>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://whatsapp.com/channel/0029VbDaKXN4SpkLCfEAnO2E" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-5.6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.7.9c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.2-2.8c-.1-.2 0-.4.1-.5l.4-.5c.1-.2.1-.3 0-.5l-.7-1.7c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.7 2.6 4.1 3.6 1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1z"/></svg>
+          تابع قناة واتساب
+        </a>
+        <a class="btn btn-ghost" href="#services">شوف خدماتنا ↓</a>
+      </div>
+      <p style="font-size:12.5px;color:#7f9ab2;margin-top:12px">تابعنا على القناة عشان يوصلك كل جديد.</p>
+    </div>
+
+    <div class="hero-art">
+      <div class="ring"></div><div class="ring two"></div>
+      <svg class="emblem" viewBox="0 0 120 140" aria-hidden="true">
+        <defs>
+          <linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8df2ff"/><stop offset=".55" stop-color="#22d3ee"/><stop offset="1" stop-color="#2b6bff"/></linearGradient>
+          <linearGradient id="hg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".9"/><stop offset="1" stop-color="#2b6bff" stop-opacity=".2"/></linearGradient>
+        </defs>
+        <path fill="url(#hg)" d="M18 128V30l30-10v42l24-8V20l30-10v108l-30 10V86l-24 8v34z"/>
+        <path fill="url(#hg2)" opacity=".5" d="M18 128V96l84-30v32z"/>
+      </svg>
+      <div class="code">
+        <div class="top"><i></i><i></i><i></i><span>habazlam.js</span></div>
+        <pre><span class="cm">// Ideas Today · Build Tomorrow</span>
+<span id="typed"></span><span class="cursor"></span></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="track">
+    <span>Your Ideas</span><span>Our Code</span><span>A Better Future</span><span>AI Engineering</span><span>Web Development</span><span>Data Analysis</span><span>App Development</span>
+    <span>Your Ideas</span><span>Our Code</span><span>A Better Future</span><span>AI Engineering</span><span>Web Development</span><span>Data Analysis</span><span>App Development</span>
+  </div>
+</div>
+
+<section class="sec" id="services">
+  <div class="wrap">
+    <div class="kicker reveal">Our Services</div>
+    <h3 class="reveal d1">خدماتنا <em>اللي بتحوّل الفكرة لمنتج</em></h3>
+    <p class="desc reveal d2">من أول سطر كود لحد ما المشروع يشتغل قدام الناس — بنغطي الرحلة كلها.</p>
+    <div class="grid-svc">
+      <article class="card reveal">
+        <span class="num">01</span>
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3a3 3 0 0 0-3 3 3 3 0 0 0-1 5.8A3 3 0 0 0 6.5 17 3 3 0 0 0 12 18.5 3 3 0 0 0 17.5 17 3 3 0 0 0 19 11.8 3 3 0 0 0 18 6a3 3 0 0 0-3-3 3 3 0 0 0-3 1.5A3 3 0 0 0 9 3z"/><path d="M12 4.5v15"/></svg></div>
+        <h4>هندسة الذكاء الاصطناعي</h4>
+        <div class="en">AI Engineering</div>
+        <p>نبني أنظمة ذكاء اصطناعي ذكية تتعلم وتحلل وتحل مشاكل العالم الحقيقي.</p>
+      </article>
+      <article class="card reveal d1">
+        <span class="num">02</span>
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="15" rx="2.5"/><path d="M2.5 8.5h19"/><path d="M9.5 12.5 7 15l2.5 2.5M14.5 12.5 17 15l-2.5 2.5"/></svg></div>
+        <h4>تصميم المواقع الإلكترونية</h4>
+        <div class="en">Web Development</div>
+        <p>نصمم مواقع عصرية وسريعة ومتجاوبة تناسب احتياجاتك.</p>
+      </article>
+      <article class="card reveal d2">
+        <span class="num">03</span>
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><rect x="5" y="11" width="3.4" height="6" rx="1"/><rect x="10.4" y="7" width="3.4" height="10" rx="1"/><rect x="15.8" y="4" width="3.4" height="13" rx="1"/></svg></div>
+        <h4>تحليل البيانات</h4>
+        <div class="en">Data Analysis</div>
+        <p>نحول بياناتك إلى رؤى مفيدة تساعدك على اتخاذ قرارات أفضل.</p>
+      </article>
+      <article class="card reveal d3">
+        <span class="num">04</span>
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 5.5h3"/><path d="m10 11-1.6 1.9L10 14.8M14 11l1.6 1.9L14 14.8"/></svg></div>
+        <h4>تطوير التطبيقات</h4>
+        <div class="en">App Development</div>
+        <p>نطور تطبيقات قوية وسهلة الاستخدام لأنظمة أندرويد و iOS.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="why">
+  <div class="wrap">
+    <div class="kicker reveal">Why Habazlam</div>
+    <h3 class="reveal d1">ليه تختار <em>حبظلم؟</em></h3>
+    <p class="desc reveal d2">ست حاجات بنلتزم بيها في كل مشروع، من أول يوم لآخر تسليم.</p>
+    <div class="grid-why">
+      <div class="why reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 15.5c3-1 5-4 5-8a5.5 5.5 0 0 1 10 3c0 3.2-2.5 5.5-5 6.5l-1 3.5H8l-1.5-3"/><path d="M9 22h6"/></svg><b>تسليم سريع</b><span>Fast Delivery</span></div>
+      <div class="why reveal d1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5 20 6v6c0 5-3.4 8.3-8 9.5-4.6-1.2-8-4.5-8-9.5V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><b>جودة عالية</b><span>High Quality</span></div>
+      <div class="why reveal d2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12.5" r="9"/><path d="M12 7.5v5.5l3.5 2"/></svg><b>تسليم في الوقت المحدد</b><span>On-Time Delivery</span></div>
+      <div class="why reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5.9 1.2.9 1.9v.2h5.2v-.2c0-.7.3-1.4.9-1.9A6 6 0 0 0 12 3z"/></svg><b>حلول مبتكرة</b><span>Creative Solutions</span></div>
+      <div class="why reveal d1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 12 22l-1.6-1.6M3.4 10.6 12 2l1.6 1.6"/><path d="M14.5 3.5 20.5 9.5l-4 4-6-6z"/><path d="m8 14-4.5 4.5 2 2L10 16"/></svg><b>أسعار مناسبة</b><span>Affordable Prices</span></div>
+      <div class="why reveal d2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2.5" y="13.5" width="4" height="6" rx="1.6"/><rect x="17.5" y="13.5" width="4" height="6" rx="1.6"/><path d="M19.5 19.5c0 1.4-1.6 2.5-4 2.5"/></svg><b>دعم كامل</b><span>Full Support</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="how">
+  <div class="wrap">
+    <div class="kicker reveal">From Idea To Reality</div>
+    <h3 class="reveal d1">إزاي بنشتغل</h3>
+    <div class="steps">
+      <div class="step reveal"><div class="n">01</div><div><h5>الفكرة</h5><p>بنسمع فكرتك ونحدد معاك اللي محتاجه فعلًا عشان تتحول لمنتج.</p></div></div>
+      <div class="step reveal d1"><div class="n">02</div><div><h5>الكود</h5><p>بنكتب، بنبني، وبنختبر — تصميم نضيف وكود سريع وقابل للتطوير.</p></div></div>
+      <div class="step reveal d2"><div class="n">03</div><div><h5>الواقع</h5><p>بنطلق المشروع وبنقف معاك بعده: دعم وتطوير مستمر.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="poster">
+  <div class="wrap">
+    <div class="kicker reveal">The Original Poster</div>
+    <h3 class="reveal d1">الملصق الأصلي</h3>
+    <div class="poster-wrap">
+      <div class="poster reveal"><img src="assets/poster.jpg" alt="ملصق شركة حبظلم للبرمجة" loading="lazy" width="1254" height="1254"></div>
+      <div class="reveal d1">
+        <p style="color:#a9c3d8;font-size:15.5px">ده الملصق اللي الموقع اتبنى منه — نفس الهوية، نفس الألوان، ونفس الرسالة: أفكار تصنع واقعًا.</p>
+        <p class="ltr" style="color:#8ea7c2;font-size:14px;margin-top:12px">HABAZLAM Programming Company — modern, professional programming services. Your ideas, our code, a better future.</p>
+        <div class="cta-row" style="margin-top:20px"><a class="btn btn-blue" href="#services">استكشف الخدمات</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="band reveal">
+    <h3>كل ما تحتاجه في مكان واحد … إحنا معاك</h3>
+    <p>من الفكرة للواقع — إحنا ماشيين معاك خطوة بخطوة.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://whatsapp.com/channel/0029VbDaKXN4SpkLCfEAnO2E" target="_blank" rel="noopener">تابع قناة واتساب</a>
+      <a class="btn btn-ghost" href="https://www.facebook.com/profile.php?id=61597696041958" target="_blank" rel="noopener noreferrer">صفحتنا على فيسبوك</a>
+      <a class="btn btn-ghost" href="#top">ارجع لفوق</a>
+    </div>
+    <div class="wa-note">تابع القناة عشان يوصلك كل جديد</div>
+  </div>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="script">Habazlam</div>
+    <div class="fw">Habazlam Programming Company</div>
+    <div class="ar">شركة حبظلم للبرمجة — لمستقبل أفضل</div>
+    <div class="sig">معًا نبني مستقبل أفضل · Together We Build a Better Future</div>
+    <div class="sig ltr" style="margin-top:8px">© <span id="yr">2026</span> HABAZLAM</div>
+  </div>
+</footer>
+
+<div class="mcta" id="mcta">
+  <a class="btn btn-primary" href="https://whatsapp.com/channel/0029VbDaKXN4SpkLCfEAnO2E" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-5.6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.7.9c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.2-2.8c-.1-.2 0-.4.1-.5l.4-.5c.1-.2.1-.3 0-.5l-.7-1.7c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.7 2.6 4.1 3.6 1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1z"/></svg>
+    تابع قناة واتساب
+  </a>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
